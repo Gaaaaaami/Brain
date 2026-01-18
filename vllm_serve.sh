@@ -1,0 +1,12 @@
+VLLM_USE_MODELSCOPE=true vllm serve /home/work/Light/brain/Llama3-8B-Chinese-Chat-function_calling_v2.0 \
+    --tensor-parallel-size 1 \
+    --max-model-len 8000 \
+    --gpu-memory-utilization 0.85 \
+    --served-model-name base-model \
+    --trust-remote-code \
+    --enable-lora \
+    --lora-modules lora1=/home/work/Light/brain/LLaMA-Factory/saves/Llama-3-8B-Chinese-Chat/lora/lora_alpaca_gpt_zh \
+    --quantization bitsandbytes \
+    --enable-auto-tool-choice \
+    --tool-call-parser llama3_json \
+    --chat_template ./chat_template.jinja
